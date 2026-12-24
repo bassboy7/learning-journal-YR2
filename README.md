@@ -35,6 +35,19 @@ Issue 2: After a long night of experimenting Ismael managed to get a working pro
 Fix: After a while, both me and Ismael gave up and I decided to ask Paul when I'm back in Uni.
     Update! Paul has given me a super helpful solution, as my main Issue was not knowing how to reference the position of the player and move the next active object in the array to that position, he showed me a way to reference the remainder of the position of the current active object to the next one in the array length and using that number to set the position to the same as the one that was just turned back on.
 
+    ```
+        void ModelSwitch()
+    {
+        Vector3 position = modelArray[modelNumber].transform.position;
+        modelArray[modelNumber].SetActive(false);
+        modelNumber = (modelNumber + 1) % modelArray.Length;
+        modelArray[modelNumber].SetActive(true);
+        modelArray[modelNumber].transform.position = position;
+    }
+
+    ```
+model switch final fix thank you Paul!
+
 
 ## Component Four - Respawn
 
