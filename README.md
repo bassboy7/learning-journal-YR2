@@ -26,3 +26,47 @@ Starting off I am experimenting with an Array based system that I can put multip
 modelArray[modelNumber].SetActive(true);
 modelArray[modelNumber].SetActive(false);
 ```
+That sorta works, my main issue is the input system not working similarly to the dialogue system
+
+FIX: Same as Dialogue system
+
+Issue 2: After a long night of experimenting Ismael managed to get a working prototype that works with the controller I made previously! One issue though... the characters retain their position and dont really follow each other.
+
+Fix: After a while, both me and Ismael gave up and I decided to ask Paul when I'm back in Uni.
+    Update! Paul has given me a super helpful solution, as my main Issue was not knowing how to reference the position of the player and move the next active object in the array to that position, he showed me a way to reference the remainder of the position of the current active object to the next one in the array length and using that number to set the position to the same as the one that was just turned back on.
+
+
+## Component Four - Respawn
+
+While this may be an extremely simple component conceptually, it is used in pretty much every project that involves an obstacle of some sort, so having it on hand as a package I can drop into any project would be super helpful.
+
+I'm starting off by referencing my game project from year 1 again, and what Ive noticed is that the way most respawn mechanics work is not by destroying and recreating any game objects, but by simply teleporting your players position into a specific area, or scene.
+
+However for the intended use of this script I would like it to work in one scene and moving a player to a designated area, rather than resetting the scene or moving us to a different one.
+
+This can be done quite simply by using this short script.
+
+```
+using UnityEngine;
+
+public class Respawn : MonoBehaviour
+{
+    public Transform respawnPoint;
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag("Player"))
+        {
+            Debug.Log("Player has entered the respawn trigger.");
+            other.transform.position = respawnPoint.position;
+        }
+    }
+}
+```
+
+This script basically just detects when an object with the "Player" tag collides with a the object this script is connected to, and then changes the position of the player object to a specifiied point added through the **respawnPoint** transform.
+
+
+Problem: No matter what I try the player isnt teleporting, the tag is assigned correctly and so is the respawn point.
+
+Fix: I had the script attached on the player rather than the hazard object... oops
